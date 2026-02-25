@@ -60,7 +60,98 @@ public class timeMethods{
     double linearStdDev = Math.sqrt (( linearRunTime2 -repetitions*linearAvgTime*linearAvgTime) / (repetitions -1));
     double binaryAvgTime =binaryRunTime / repetitions;
     double binaryStdDev = Math.sqrt(( binaryRunTime2 -repetitions *binaryAvgTime *binaryAvgTime)/(repetitions -1));
+        System.out.println("\n\n\t\tSEARCH ALGORITHM PERFORMANCE COMPARISON");
+        System.out.println("================================================================");
+        System.out.println("LINEAR SEARCH (Unsorted Array):");
+        System.out.println("  Average time: " + fiveD.format(linearAvgTime) + " ms");
+        System.out.println("  Standard deviation: " + fourD.format(linearStdDev) + " ms");
+        System.out.println();
+        System.out.println("BINARY SEARCH (Sorted Array):");
+        System.out.println("  Average time: " + fiveD.format(binaryAvgTime) + " ms");
+        System.out.println("  Standard deviation: " + fourD.format(binaryStdDev) + " ms");
+        System.out.println("================================================================");
+        System.out.println("\nExperiment completed with " + repetitions + " random keys");
+        System.out.println("Data size: " + n + " records");
+        System.out.println("\nThe four required numbers for submission:");
+        System.out.println("1. Linear Search Average: " + fiveD.format(linearAvgTime) + " ms");
+        System.out.println("2. Linear Search Std Dev: " + fourD.format(linearStdDev) + " ms");
+        System.out.println("3. Binary Search Average: " + fiveD.format(binaryAvgTime) + " ms");
+        System.out.println("4. Binary Search Std Dev: " + fourD.format(binaryStdDev) + " ms");
+    } 
+  static boolean readDataFromFile(String filename) {
+    try {
+            BufferedReader reader = new BufferedReader(new FileReader(filename));
+            ArrayList<Node> tempList = new ArrayList<>();
+            String line;
+      System.out.println("Reading data from " + filename + "...");
+
+            while ((line = reader.readLine()) != null) {
+                line = line.trim();
+                if (line.isEmpty()) continue;
+              String KeyStr = line.substring (0,5).trim();
+              String data = line .substring(5).trim();
+              try{
+                int key = Integer.parseInt(keyStr);
+                tempList.add (new Node(key,data));
+              }catch (NumberFormatException e) {
+                System.out.println("Skipping line with invalid key: " + line);
+              }
+            }
+      reader.close();
+      N = tempList.size();
+            records = tempList.toArray(new Node[N]);
+
+            System.out.println("Successfully loaded " + N + " records.");
+            return true;
+
+        } catch (FileNotFoundException e) {
+            System.out.println("File not found: " + filename);
+            System.out.println("Please ensure ulysses.numbered is in the current directory.");
+            return false;
+        } catch (IOException e) {
+            System.out.println("Error reading file: " + e.getMessage());
+            return false;
+        }
+    }
+  static Node linearSearch(int key, Node[] array) {
+        for (int i = 0; i < array.length; i++) {
+            if (array[i].key == key) {
+                return array[i]; 
+            }
+        }
+        return null; 
+    }
+  static Node binarySearch(int key, Node[] array) {
+        int left = 0;
+        int right = array.length - 1;
+
+        while (left <= right) {
+            int mid = left + (right - left) / 2;
+
+            if (array[mid].key == key) {
+                return array[mid];  
+            }
+           if (array[mid].key < key) {
+                left = mid + 1; 
+            } else {
+                right = mid - 1; 
+            }
+        }
+
+        return null; 
+    }
+}
+          
+  
+
+  
+              
+              
+          
+
+              
     
+  
     
       
 
