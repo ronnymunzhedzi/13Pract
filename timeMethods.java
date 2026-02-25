@@ -23,6 +23,18 @@ public class timeMethods{
     DecimalFormat twoD = new DecimalFormat( "0.00");
     DecimalFormat fourD = new DecimalFormat("0.0000");
     DecimalFormat fiveD = new DecimalFormat("0.00000");
+    long start,finish;
+    double linearRunTime = 0 ,linearRuntime2 =0;
+    double binaryRunTime = 0, binaryRunTime2 =0;
+    double linearTime,BinaryTime;
+    int n= N;
+    int repetition ,repetitions =30;
+    Random rand =new Random();
+    double[]linearTimes =new double [repetitions];
+    double []binaryTimes =new double [repetitions];
+    
+    
+    
     
     
       
