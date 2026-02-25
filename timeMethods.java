@@ -48,6 +48,26 @@ public class timeMethods{
       finish =System.nanoTime();
       binaryTime = (double)(finish -start)/ 1_000_000.0;
       binaryTimes[repetition] = binaryTime;
+      linearRunTime += linearTime;
+      linearRunTime2 += (linearTime * linearTime);
+      binaryRunTime += binaryTime;
+      binaryRunTime2 += (binaryTime * binaryTime);
+      if ((repetition + 1) % 5 == 0) {
+                System.out.println("Completed " + (repetition + 1) + " repetitions...");
+            }
+        }
+    double linearAvgTime = LinearRunTime / repetitions;
+    double linearStdDev = Math.sqrt (( linearRunTime2 -repetitions*linearAvgTime*linearAvgTime) / (repetitions -1));
+    double binaryAvgTime =binaryRunTime / repetitions;
+    double binaryStdDev = Math.sqrt(( binaryRunTime2 -repetitions *binaryAvgTime *binaryAvgTime)/(repetitions -1));
+    
+    
+      
+
+      
+      
+      
+      
       
       
       
