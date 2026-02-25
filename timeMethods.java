@@ -32,6 +32,37 @@ public class timeMethods{
     Random rand =new Random();
     double[]linearTimes =new double [repetitions];
     double []binaryTimes =new double [repetitions];
+    System.out.println("Starting timing comparison experiment...");
+    System.out.println("Total records loaded: " + n);
+    System.out.println("Repetitions: " + repetitions);
+    System.out.println("----------------------------------------");
+    for (repetition = 0; repetition < repetitions; repetition++) {
+      int searchKey = rand.nextInt(32654) +1;
+      start = System.nanoTime();
+      linearSearch(SearchKey, records );
+      finish = System .nanoTime();
+      linearTime = (double)(finish -start)/1_000_000.0;
+      linearTimes[repetition] =linearTime;
+      start =System.nanoTime();
+      binarySearch(searchKey,sortedRecords);
+      finish =System.nanoTime();
+      binaryTime = (double)(finish -start)/ 1_000_000.0;
+      binaryTimes[repetition] = binaryTime;
+      
+      
+      
+      
+      
+      
+      
+      
+    
+
+    
+    
+    
+    
+    
     
     
     
